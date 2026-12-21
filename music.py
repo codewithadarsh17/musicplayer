@@ -1,3 +1,4 @@
+from ast import While
 import os
 
 
@@ -18,6 +19,25 @@ def play_music(folder, song_name):
 
     print(f"Now playing: {song_name}")
     print("Commands: [P]ause, [R]esume, [S]top")
+
+    while True:
+        command = input("> ").upper()
+
+        if command == "P":
+            pygame.mixer.music.pause()
+            print("Music is paused")
+
+        elif command == "R":
+            pygame.mixer.music.unpause()
+            print("Music is resumed")
+        elif command == "S":
+
+            pygame.mixer.music.stop()
+            return
+        else:
+            print("command is invalid")
+
+
 def main():
     try:
         pygame.mixer.init()
@@ -60,4 +80,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()  
+    main()
