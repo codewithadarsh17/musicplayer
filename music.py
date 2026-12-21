@@ -4,7 +4,20 @@ import os
 os.environ["PYGAME_HIDE_SUPPORT_PROMPT"] = "hide"
 import pygame
 
+def play_music(folder, song_name):
 
+    file_path = os.path.join(folder, song_name)
+
+    if not os.path.exists(file_path):
+        print("file not found")
+        return
+
+    pygame.mixer.music.load(file_path)
+    pygame.mixer.music.play()
+
+
+    print(f"Now playing: {song_name}")
+    print("Commands: [P]ause, [R]esume, [S]top")
 def main():
     try:
         pygame.mixer.init()
@@ -24,19 +37,27 @@ def main():
         print("No mp3 files found")
         return
     
-    print("*******MP3 PLAYER*******")
-    print("My song list:")
-    for index, song in enumerate(mp3_files, start=1):
-        print(f"{index}. {song}")
+    while True:
+        print("*******MP3 PLAYER*******")
+        print("My song list:")
+        for index, song in enumerate(mp3_files, start=1):
+            print(f"{index}. {song}")
 
-        choice_input = input("enter the song # to play (or 'Q' to quit): ")
+        choice_input = input("\nenter the song # to play (or 'Q' to quit): ")
         if choice_input.lower() == 'q':
             print("bye enjoy!")
-            break                       #break instead of return always remember gng
-
+            break   #using break to exit gng 
 
         if not choice_input.isdigit():
-            print("Please enter a valid nummber")
-            continue
+            print("Please enter a valid number")
+            continue #continue to continue ;p
+
+        choice = int(choice_input) - 1
+        if 0 <= choice < len(mp3_files):
+            play_music(folder, mp3_files[choice])
+        else:
+            print("invalid choice, you gotta try again")
+
+
 if __name__ == "__main__":
     main()  
